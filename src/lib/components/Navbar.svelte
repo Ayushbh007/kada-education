@@ -25,6 +25,7 @@
 		{ label: 'About Us', href: '/Ourwhy' },
 		{ label: 'Programs', href: '/Program' },
 		{ label: 'Compare Universities', href: '/Compare' },
+		{ label: 'Compare Courses', href: '/Compare/courses' },
 		{ label: 'FAQ', href: '/Faqs' },
 		{ label: 'Contact Us', href: '/Contact' }
 	];
