@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 50">
+		<text x="10" y="34" font-family="Arial, sans-serif" font-weight="900" font-size="24" fill="#003b70">citi</text>
+		<path d="M22 14 C32 6, 44 6, 52 14" stroke="#ed1b2d" stroke-width="3" fill="none" stroke-linecap="round"/>
+	</svg>

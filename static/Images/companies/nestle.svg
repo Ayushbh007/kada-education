@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 50">
+		<text x="10" y="34" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="26" fill="#005ca9">Nestlé</text>
+		<path d="M8 12 L70 12" stroke="#005ca9" stroke-width="2.5"/>
+	</svg>

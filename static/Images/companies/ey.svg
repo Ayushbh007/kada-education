@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 50">
+		<polygon points="12,12 45,6 38,15 8,19" fill="#ffe600"/>
+		<text x="12" y="37" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="30" fill="#2e2e38" letter-spacing="-1">EY</text>
+		<text x="60" y="30" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="9" fill="#747480">Building a better<tspan x="60" y="40">working world</tspan></text>
+	</svg>

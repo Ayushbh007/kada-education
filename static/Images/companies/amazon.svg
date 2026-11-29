@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 50">
+		<text x="10" y="30" font-family="Arial, sans-serif" font-weight="bold" font-size="24" fill="#111827">amazon</text>
+		<path d="M15 35 Q 55 46 95 35" stroke="#ff9900" stroke-width="3" fill="none" stroke-linecap="round"/>
+		<polygon points="93,31 99,35 95,40" fill="#ff9900"/>
+	</svg>

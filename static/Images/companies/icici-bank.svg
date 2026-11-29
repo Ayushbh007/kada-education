@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 50">
+		<circle cx="22" cy="25" r="17" fill="#f37021"/>
+		<path d="M16 14 C26 14, 30 20, 26 28 C23 34, 17 34, 18 36 C19 37, 24 35, 26 31" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+		<circle cx="21" cy="21" r="2.5" fill="#ffffff"/>
+		<text x="48" y="32" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="20" fill="#b91c1c">ICICI Bank</text>
+	</svg>

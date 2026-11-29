@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 50">
+		<path d="M12 25 C12 17, 24 17, 24 25 C24 33, 36 33, 36 25" stroke="#0099ff" stroke-width="4" fill="none" stroke-linecap="round"/>
+		<path d="M18 20 C18 14, 30 14, 30 20 C30 26, 42 26, 42 20" stroke="#00a54f" stroke-width="3" fill="none" stroke-linecap="round"/>
+		<text x="48" y="27" font-family="Arial, sans-serif" font-weight="800" font-size="13" fill="#003b64">Standard</text>
+		<text x="48" y="39" font-family="Arial, sans-serif" font-weight="800" font-size="13" fill="#0099ff">Chartered</text>
+	</svg>

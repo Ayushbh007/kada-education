@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 50">
+		<circle cx="22" cy="25" r="15" fill="#fc8019"/>
+		<path d="M18 20 C22 16, 26 22, 22 28 C20 30, 18 31, 18 31" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>
+		<text x="44" y="32" font-family="Arial, sans-serif" font-weight="900" font-size="20" fill="#fc8019" letter-spacing="0.5">SWIGGY</text>
+	</svg>

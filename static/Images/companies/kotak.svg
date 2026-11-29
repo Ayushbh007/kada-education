@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 50">
+		<circle cx="22" cy="25" r="15" fill="#ed1b24"/>
+		<path d="M15 25 C15 20, 29 20, 29 25 C29 30, 15 30, 15 25 Z" stroke="#ffffff" stroke-width="2.5" fill="none"/>
+		<text x="46" y="32" font-family="Arial, sans-serif" font-weight="800" font-size="20" fill="#003366">kotak</text>
+	</svg>

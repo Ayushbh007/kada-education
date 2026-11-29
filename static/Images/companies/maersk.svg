@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 50">
+		<rect x="8" y="10" width="30" height="30" rx="4" fill="#42b0d5"/>
+		<polygon points="23,14 26,22 34,22 27,27 30,34 23,29 16,34 19,27 12,22 20,22" fill="#ffffff"/>
+		<text x="46" y="32" font-family="Arial, sans-serif" font-weight="900" font-size="18" fill="#111827" letter-spacing="1">MAERSK</text>
+	</svg>

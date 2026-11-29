@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 50">
+		<circle cx="25" cy="25" r="16" fill="#0088cc"/>
+		<rect x="23" y="25" width="4" height="16" fill="#ffffff"/>
+		<circle cx="25" cy="23" r="4.5" fill="#ffffff"/>
+		<circle cx="25" cy="23" r="2" fill="#0088cc"/>
+		<text x="50" y="32" font-family="Arial, sans-serif" font-weight="900" font-size="22" fill="#0088cc">SBI</text>
+	</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 50">
+		<rect x="5" y="8" width="34" height="34" rx="4" fill="#004c8f"/>
+		<rect x="12" y="15" width="20" height="20" fill="#ffffff"/>
+		<rect x="18" y="8" width="8" height="34" fill="#ed1c24"/>
+		<rect x="5" y="21" width="34" height="8" fill="#ed1c24"/>
+		<rect x="18" y="21" width="8" height="8" fill="#004c8f"/>
+		<text x="48" y="32" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="20" fill="#004c8f" letter-spacing="0.5">HDFC BANK</text>
+	</svg>

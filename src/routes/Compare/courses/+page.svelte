@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/stores';
 	import { goto } from '$app/navigation';
-	import { Navbar, Footer } from '$components';
+	import { Navbar, Footer, CompanyLogo } from '$components';
 	import { mbaSpecializations, type MbaSpecialization } from '$lib/data/mbaSpecializations';
 
 	// URL Query param handling (?c1=finance&c2=marketing)
@@ -63,7 +63,7 @@
 </script>
 
 <svelte:head>
-	<title>{course1.name} vs {course2.name} - Online MBA Specialization Comparison | Kada Education</title>
+	<title>{course1.name} vs {course2.name} - Compare Specialization | Kada Education</title>
 	<meta
 		name="description"
 		content="Compare MBA in {course1.name} vs MBA in {course2.name}. Side-by-side analysis of curriculum, salary packages (starting ₹7+ LPA), job roles, scope, and top universities in India."
@@ -84,7 +84,7 @@
 		</div>
 
 		<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-			<!-- Sub-nav Tabs: Switch between Compare Universities and Compare Courses -->
+			<!-- Sub-nav Tabs: Switch between Compare Universities and Compare Specialization -->
 			<div class="mb-8 flex justify-center">
 				<div class="inline-flex rounded-2xl border border-gray-200/80 bg-white/90 p-1.5 shadow-sm backdrop-blur-md">
 					<a
@@ -102,7 +102,7 @@
 						<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
 						</svg>
-						Compare MBA Specializations
+						Compare Specialization
 					</div>
 				</div>
 			</div>
@@ -111,7 +111,7 @@
 			<div class="text-center max-w-4xl mx-auto">
 				<div class="mb-3 inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-50 px-4 py-1.5 text-xs font-bold tracking-wider text-orange-600 uppercase shadow-xs">
 					<span class="h-2 w-2 rounded-full bg-orange-500 animate-pulse"></span>
-					23 Online MBA Specializations • Side-by-Side Analysis
+					23 Online MBA Specializations • Compare Specialization
 				</div>
 
 				<h1 class="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">
@@ -298,35 +298,30 @@
 								</td>
 							</tr>
 
-							<!-- Career Opportunities -->
+							<!-- Top Hiring Companies -->
 							<tr class="hover:bg-gray-50/50 transition-colors">
 								<td class="p-4 font-bold text-gray-900 sm:p-5">
 									<div class="flex items-center gap-2">
-										<div class="h-8 w-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">💼</div>
-										<span>Target Industries</span>
+										<div class="h-8 w-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">🏢</div>
+										<div>
+											<span class="block">Top Hiring Companies</span>
+											<span class="text-[11px] font-normal text-gray-500">Major corporate recruiters</span>
+										</div>
 									</div>
 								</td>
-								<td class="border-l border-gray-100 p-4 font-medium text-gray-700 sm:p-5 bg-blue-50/10">
-									{course1.opportunities}
-								</td>
-								<td class="border-l border-gray-100 p-4 font-medium text-gray-700 sm:p-5 bg-orange-50/10">
-									{course2.opportunities}
-								</td>
-							</tr>
-
-							<!-- Career Growth Path -->
-							<tr class="hover:bg-gray-50/50 transition-colors">
-								<td class="p-4 font-bold text-gray-900 sm:p-5">
-									<div class="flex items-center gap-2">
-										<div class="h-8 w-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center font-bold">📈</div>
-										<span>Career Progression</span>
+								<td class="border-l border-gray-100 p-4 sm:p-5 bg-blue-50/10">
+									<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+										{#each course1.topCompanies.slice(0, 6) as company}
+											<CompanyLogo {company} size="table" />
+										{/each}
 									</div>
 								</td>
-								<td class="border-l border-gray-100 p-4 font-semibold text-blue-900 sm:p-5 bg-blue-50/10">
-									{course1.careerGrowth}
-								</td>
-								<td class="border-l border-gray-100 p-4 font-semibold text-orange-900 sm:p-5 bg-orange-50/10">
-									{course2.careerGrowth}
+								<td class="border-l border-gray-100 p-4 sm:p-5 bg-orange-50/10">
+									<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+										{#each course2.topCompanies.slice(0, 6) as company}
+											<CompanyLogo {company} size="table" />
+										{/each}
+									</div>
 								</td>
 							</tr>
 
@@ -512,12 +507,17 @@
 
 					<!-- Section: Top Hiring Companies -->
 					<div class="rounded-3xl border border-gray-200 bg-white p-6 sm:p-7 shadow-sm">
-						<h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Top Recruiters – {course1.name}</h4>
-						<div class="flex flex-wrap gap-2">
+						<div class="flex items-center gap-2.5 mb-4">
+							<div class="flex h-8 w-8 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
+								<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+								</svg>
+							</div>
+							<h4 class="text-sm sm:text-base font-extrabold text-gray-900">Top Hiring Companies – {course1.name}</h4>
+						</div>
+						<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
 							{#each course1.topCompanies as company}
-								<span class="rounded-xl border border-blue-100 bg-blue-50/60 px-3 py-1.5 text-xs font-bold text-blue-900">
-									🏢 {company}
-								</span>
+								<CompanyLogo {company} size="md" />
 							{/each}
 						</div>
 					</div>
@@ -702,12 +702,17 @@
 
 					<!-- Section: Top Hiring Companies -->
 					<div class="rounded-3xl border border-gray-200 bg-white p-6 sm:p-7 shadow-sm">
-						<h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Top Recruiters – {course2.name}</h4>
-						<div class="flex flex-wrap gap-2">
+						<div class="flex items-center gap-2.5 mb-4">
+							<div class="flex h-8 w-8 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
+								<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+								</svg>
+							</div>
+							<h4 class="text-sm sm:text-base font-extrabold text-gray-900">Top Hiring Companies – {course2.name}</h4>
+						</div>
+						<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
 							{#each course2.topCompanies as company}
-								<span class="rounded-xl border border-orange-100 bg-orange-50/60 px-3 py-1.5 text-xs font-bold text-orange-900">
-									🏢 {company}
-								</span>
+								<CompanyLogo {company} size="md" />
 							{/each}
 						</div>
 					</div>

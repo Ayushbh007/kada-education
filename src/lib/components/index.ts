@@ -10,6 +10,7 @@ import Whatsapp from './Whatsapp.svelte';
 import Calling from './Calling.svelte';
 import Instagram from './Instagram.svelte';
 import ComparisonModal from './ComparisonModal.svelte';
+import CompanyLogo from './CompanyLogo.svelte';
 
 export {
 	Navbar,
@@ -22,5 +23,6 @@ export {
 	Whatsapp,
 	Calling,
 	Instagram,
-	ComparisonModal
+	ComparisonModal,
+	CompanyLogo
 };

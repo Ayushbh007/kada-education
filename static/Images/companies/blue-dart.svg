@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 50">
+		<polygon points="8,14 36,14 30,36 2,36" fill="#003366"/>
+		<polygon points="26,14 42,25 24,36" fill="#e31837"/>
+		<text x="48" y="27" font-family="Arial, sans-serif" font-style="italic" font-weight="900" font-size="14" fill="#003366">BLUE</text>
+		<text x="48" y="41" font-family="Arial, sans-serif" font-style="italic" font-weight="900" font-size="16" fill="#e31837">DART</text>
+	</svg>

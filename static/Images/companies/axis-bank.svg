@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 50">
+		<path d="M6 38 L22 10 L38 38 Z" fill="#97144d"/>
+		<path d="M17 38 L22 28 L27 38 Z" fill="#ffffff"/>
+		<path d="M22 19 L31 38 L22 38 Z" fill="#ffffff" opacity="0.3"/>
+		<text x="46" y="32" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="19" fill="#97144d" letter-spacing="1">AXIS BANK</text>
+	</svg>

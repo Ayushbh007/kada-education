@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 50">
+		<circle cx="24" cy="25" r="14" stroke="#10a37f" stroke-width="3" fill="none"/>
+		<circle cx="24" cy="25" r="7" stroke="#10a37f" stroke-width="2" fill="none"/>
+		<text x="46" y="32" font-family="Arial, sans-serif" font-weight="800" font-size="21" fill="#111827">OpenAI</text>
+	</svg>

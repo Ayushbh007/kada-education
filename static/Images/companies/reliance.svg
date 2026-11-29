@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 50">
+		<circle cx="22" cy="25" r="14" fill="#002b49"/>
+		<polygon points="22,14 26,22 34,22 28,27 30,35 22,30 14,35 16,27 10,22 18,22" fill="#ed2128"/>
+		<text x="44" y="32" font-family="Arial, sans-serif" font-weight="800" font-size="18" fill="#002b49">Reliance</text>
+	</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 50">
+		<path d="M12 12 C12 32, 36 32, 36 12" stroke="#005a9c" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+		<circle cx="16" cy="18" r="2" fill="#005a9c"/>
+		<circle cx="32" cy="18" r="2" fill="#005a9c"/>
+		<text x="46" y="26" font-family="Arial, sans-serif" font-weight="bold" font-size="13" fill="#005a9c">Hindustan</text>
+		<text x="46" y="40" font-family="Arial, sans-serif" font-weight="bold" font-size="15" fill="#005a9c">Unilever</text>
+	</svg>
