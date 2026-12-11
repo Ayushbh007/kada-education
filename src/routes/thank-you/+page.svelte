@@ -13,13 +13,33 @@
 	}
 
 	onMount(() => {
-		// Fire conversion tracking for Meta Pixel / Google Analytics if available
+		// Fire conversion tracking for Meta Pixel / Google Ads & Analytics if available
 		if (typeof window !== 'undefined') {
 			try {
 				const win = window as any;
 				if (typeof win.fbq === 'function') {
 					win.fbq('track', 'Lead');
 					win.fbq('trackCustom', 'LeadFormSubmitted');
+				}
+				if (typeof win.gtag !== 'function') {
+					const script = document.createElement('script');
+					script.async = true;
+					script.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18110852472';
+					document.head.appendChild(script);
+
+					win.dataLayer = win.dataLayer || [];
+					win.gtag = function () {
+						win.dataLayer.push(arguments);
+					};
+					win.gtag('js', new Date());
+					win.gtag('config', 'AW-18110852472');
+				}
+				if (win.__awLeadConversionFired) {
+					win.__awLeadConversionFired = false;
+				} else {
+					win.gtag('event', 'conversion', {
+						send_to: 'AW-18110852472/kmCeCKOgucgdEPja9rtD'
+					});
 				}
 				if (typeof win.gtag === 'function') {
 					win.gtag('event', 'generate_lead', {
@@ -42,6 +62,23 @@
 	/>
 	<!-- Keep search engines from indexing the conversion page -->
 	<meta name="robots" content="noindex, follow" />
+
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18110852472"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag() {
+			dataLayer.push(arguments);
+		}
+		gtag('js', new Date());
+		gtag('config', 'AW-18110852472');
+	</script>
+
+	<!-- Event snippet for Submit lead form conversion page -->
+	<script>
+		window.__awLeadConversionFired = true;
+		gtag('event', 'conversion', { send_to: 'AW-18110852472/kmCeCKOgucgdEPja9rtD' });
+	</script>
 </svelte:head>
 
 <main class="flex min-h-screen flex-col bg-gray-50 text-gray-900">
