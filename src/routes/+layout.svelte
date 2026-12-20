@@ -9,8 +9,13 @@
 	let { children } = $props();
 
 	let showForm = $state(false);
+	let autoOpenTimer: ReturnType<typeof setTimeout> | undefined;
 
 	function openForm() {
+		if (autoOpenTimer) {
+			clearTimeout(autoOpenTimer);
+			autoOpenTimer = undefined;
+		}
 		showForm = true;
 	}
 
@@ -42,12 +47,32 @@
 				alreadyShown = !!localStorage.getItem('formpopup_auto_shown');
 			}
 			if (!alreadyShown) {
-				// minor delay to ensure listener registration and avoid race conditions
-				setTimeout(() => window.dispatchEvent(new Event('openFormPopup')), 150);
+				// Auto-open the popup 35 seconds after landing, unless already opened or submitted
+				autoOpenTimer = setTimeout(() => {
+					autoOpenTimer = undefined;
+					try {
+						if (window.localStorage && localStorage.getItem('formpopup_auto_shown')) {
+							return;
+						}
+					} catch (e) {
+						// ignore storage errors
+					}
+					if (!showForm) {
+						window.dispatchEvent(new Event('openFormPopup'));
+					}
+				}, 35000);
 			}
 		} catch (e) {
 			// ignore storage or other errors
 		}
+
+		return () => {
+			window.removeEventListener('openFormPopup', openForm);
+			if (autoOpenTimer) {
+				clearTimeout(autoOpenTimer);
+				autoOpenTimer = undefined;
+			}
+		};
 	});
 </script>
 
