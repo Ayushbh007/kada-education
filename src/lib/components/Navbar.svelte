@@ -1,8 +1,12 @@
 <script>
 	import { onMount } from 'svelte';
+	import { page } from '$app/stores';
 
 	let isMenuOpen = false;
 	let scrolled = false;
+
+	$: user = $page.data?.user ?? null;
+	$: firstName = user?.full_name ? user.full_name.trim().split(/\s+/)[0] : '';
 
 	onMount(() => {
 		const handleScroll = () => {
@@ -54,6 +58,14 @@
 
 		<!-- CTA Button -->
 		<div class="nav-cta">
+			{#if user}
+				<span class="user-greeting">Hi, {firstName}</span>
+				<form method="POST" action="/logout" class="logout-form">
+					<button type="submit" class="auth-link-btn">Logout</button>
+				</form>
+			{:else}
+				<a href="/login" class="auth-link-btn">Login</a>
+			{/if}
 			<button class="enquire-btn" on:click={openForm}>Enquire Now</button>
 		</div>
 
@@ -93,6 +105,16 @@
 					>{link.label}</a
 				>
 			{/each}
+			{#if user}
+				<div class="mobile-user-row">
+					<span class="user-greeting">Hi, {firstName}</span>
+					<form method="POST" action="/logout" class="logout-form">
+						<button type="submit" class="auth-link-btn">Logout</button>
+					</form>
+				</div>
+			{:else}
+				<a href="/login" class="mobile-link" on:click={() => (isMenuOpen = false)}>Login</a>
+			{/if}
 			<button class="enquire-btn mobile-enquire" on:click={openForm}>Enquire Now</button>
 		</div>
 	{/if}
@@ -220,6 +242,50 @@
 	/* CTA Button */
 	.nav-cta {
 		flex-shrink: 0;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.user-greeting {
+		font-size: 13.5px;
+		font-weight: 500;
+		color: #374151;
+		white-space: nowrap;
+	}
+
+	.logout-form {
+		margin: 0;
+		display: inline-flex;
+	}
+
+	.auth-link-btn {
+		text-decoration: none;
+		color: #374151;
+		background: transparent;
+		border: 1px solid #d1d5db;
+		padding: 9px 14px;
+		border-radius: 6px;
+		font-size: 14px;
+		font-weight: 500;
+		cursor: pointer;
+		white-space: nowrap;
+		transition:
+			border-color 0.2s ease,
+			color 0.2s ease;
+	}
+
+	.auth-link-btn:hover {
+		border-color: #f97316;
+		color: #f97316;
+	}
+
+	.mobile-user-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 12px 0;
+		border-bottom: 1px solid #f5f5f5;
 	}
 
 	.enquire-btn {
