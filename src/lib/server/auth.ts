@@ -6,8 +6,12 @@ export const SESSION_COOKIE = 'kada_session';
 
 const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
+const DEFAULT_PROD_AUTH_API_URL = 'https://kada-education-auth.onrender.com';
+
 export function getAuthApiUrl(): string {
-	return (env.AUTH_API_URL || 'http://127.0.0.1:8000').replace(/\/+$/, '');
+	return (
+		env.AUTH_API_URL || (dev ? 'http://127.0.0.1:8000' : DEFAULT_PROD_AUTH_API_URL)
+	).replace(/\/+$/, '');
 }
 
 export function setSessionCookie(cookies: Cookies, token: string): void {
