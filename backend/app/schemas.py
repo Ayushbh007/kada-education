@@ -83,5 +83,14 @@ class AuthResponse(BaseModel):
     user: UserResponse
 
 
+class LoginLogResponse(BaseModel):
+    id: int
+    logged_in_at: datetime
+    ip_address: str | None = None
+    user_agent: str | None = None
+
+    model_config = {"from_attributes": True}
+
+
 class MessageResponse(BaseModel):
     message: str

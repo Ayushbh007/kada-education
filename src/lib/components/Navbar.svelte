@@ -4,17 +4,74 @@
 
 	let isMenuOpen = false;
 	let scrolled = false;
+	let profileOpen = false;
+	let loggingOut = false;
+	/** @type {HTMLDivElement | null} */
+	let profileMenuRef = null;
 
 	$: user = $page.data?.user ?? null;
 	$: firstName = user?.full_name ? user.full_name.trim().split(/\s+/)[0] : '';
+	$: initials = user?.full_name
+		? user.full_name
+				.trim()
+				.split(/\s+/)
+				.slice(0, 2)
+				.map((/** @type {string} */ part) => part[0]?.toUpperCase() ?? '')
+				.join('')
+		: 'U';
 
 	onMount(() => {
 		const handleScroll = () => {
 			scrolled = window.scrollY > 10;
 		};
+		/** @param {MouseEvent} event */
+		const handleClickOutside = (event) => {
+			if (profileOpen && profileMenuRef && !profileMenuRef.contains(/** @type {Node} */ (event.target))) {
+				profileOpen = false;
+			}
+		};
+		/** @param {KeyboardEvent} event */
+		const handleKeydown = (event) => {
+			if (event.key === 'Escape') {
+				profileOpen = false;
+			}
+		};
 		window.addEventListener('scroll', handleScroll);
-		return () => window.removeEventListener('scroll', handleScroll);
+		document.addEventListener('click', handleClickOutside);
+		document.addEventListener('keydown', handleKeydown);
+		return () => {
+			window.removeEventListener('scroll', handleScroll);
+			document.removeEventListener('click', handleClickOutside);
+			document.removeEventListener('keydown', handleKeydown);
+		};
 	});
+
+	function toggleProfile() {
+		profileOpen = !profileOpen;
+	}
+
+	/** @param {string | null | undefined} value */
+	function formatLastLogin(value) {
+		if (!value) return '';
+		const d = new Date(value);
+		if (Number.isNaN(d.getTime())) return '';
+		return d.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+	}
+
+	async function handleLogout() {
+		if (loggingOut) return;
+		loggingOut = true;
+		profileOpen = false;
+		isMenuOpen = false;
+		try {
+			await fetch('/logout', {
+				method: 'POST',
+				headers: { accept: 'application/json' }
+			});
+		} finally {
+			window.location.href = '/';
+		}
+	}
 
 	function toggleMenu() {
 		isMenuOpen = !isMenuOpen;
@@ -59,10 +116,83 @@
 		<!-- CTA Button -->
 		<div class="nav-cta">
 			{#if user}
-				<span class="user-greeting">Hi, {firstName}</span>
-				<form method="POST" action="/logout" class="logout-form">
-					<button type="submit" class="auth-link-btn">Logout</button>
-				</form>
+				<div class="profile-wrapper" bind:this={profileMenuRef}>
+					<button
+						type="button"
+						class="profile-trigger"
+						aria-haspopup="menu"
+						aria-expanded={profileOpen}
+						on:click={toggleProfile}
+					>
+						<span class="profile-initials" aria-hidden="true">{initials}</span>
+						<span class="profile-trigger-name">Hi, {firstName}</span>
+						<svg
+							class="profile-chevron"
+							class:open={profileOpen}
+							width="14"
+							height="14"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+						>
+							<path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+					</button>
+
+					{#if profileOpen}
+						<div class="profile-dropdown" role="menu" aria-label="User profile menu">
+							<div class="profile-dropdown-header">
+								<div class="profile-initials lg" aria-hidden="true">{initials}</div>
+								<div class="profile-header-text">
+									<div class="profile-full-name">{user.full_name}</div>
+									<div class="profile-email">{user.email}</div>
+								</div>
+							</div>
+
+							<div class="profile-meta">
+								<div class="profile-meta-row">
+									<span class="profile-meta-label">Phone</span>
+									<span class="profile-meta-value">{user.phone}</span>
+								</div>
+								{#if user.last_login_at}
+									<div class="profile-meta-row">
+										<span class="profile-meta-label">Last login</span>
+										<span class="profile-meta-value">{formatLastLogin(user.last_login_at)}</span>
+									</div>
+								{/if}
+							</div>
+
+							<div class="profile-dropdown-actions">
+								<a
+									href="/profile"
+									role="menuitem"
+									class="profile-menu-link"
+									on:click={() => (profileOpen = false)}
+								>
+									View Full Profile
+								</a>
+								<a
+									href="/Compare"
+									role="menuitem"
+									class="profile-menu-link"
+									on:click={() => (profileOpen = false)}
+								>
+									Compare Universities
+								</a>
+								<button
+									type="button"
+									role="menuitem"
+									class="profile-menu-logout"
+									disabled={loggingOut}
+									on:click={handleLogout}
+								>
+									{loggingOut ? 'Logging out...' : 'Logout'}
+								</button>
+							</div>
+						</div>
+					{/if}
+				</div>
 			{:else}
 				<a href="/login" class="auth-link-btn">Login</a>
 			{/if}
@@ -106,11 +236,28 @@
 				>
 			{/each}
 			{#if user}
-				<div class="mobile-user-row">
-					<span class="user-greeting">Hi, {firstName}</span>
-					<form method="POST" action="/logout" class="logout-form">
-						<button type="submit" class="auth-link-btn">Logout</button>
-					</form>
+				<div class="mobile-profile-card">
+					<div class="mobile-profile-header">
+						<span class="profile-initials" aria-hidden="true">{initials}</span>
+						<div>
+							<div class="profile-full-name">{user.full_name}</div>
+							<div class="profile-email">{user.email}</div>
+							<div class="profile-email">{user.phone}</div>
+						</div>
+					</div>
+					<div class="mobile-profile-actions">
+						<a href="/profile" class="auth-link-btn mobile-profile-btn" on:click={() => (isMenuOpen = false)}>
+							My Profile
+						</a>
+						<button
+							type="button"
+							class="profile-menu-logout mobile-logout-btn"
+							disabled={loggingOut}
+							on:click={handleLogout}
+						>
+							{loggingOut ? 'Logging out...' : 'Logout'}
+						</button>
+					</div>
 				</div>
 			{:else}
 				<a href="/login" class="mobile-link" on:click={() => (isMenuOpen = false)}>Login</a>
@@ -247,16 +394,177 @@
 		gap: 10px;
 	}
 
-	.user-greeting {
+	.profile-wrapper {
+		position: relative;
+	}
+
+	.profile-trigger {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		background: #fff;
+		border: 1px solid #e5e7eb;
+		border-radius: 9999px;
+		padding: 4px 12px 4px 4px;
+		cursor: pointer;
+		transition:
+			border-color 0.2s ease,
+			box-shadow 0.2s ease;
+	}
+
+	.profile-trigger:hover {
+		border-color: #f97316;
+		box-shadow: 0 2px 10px rgba(249, 115, 22, 0.12);
+	}
+
+	.profile-initials {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 30px;
+		height: 30px;
+		border-radius: 9999px;
+		background: #f97316;
+		color: #ffffff;
+		font-size: 12px;
+		font-weight: 700;
+		flex-shrink: 0;
+	}
+
+	.profile-initials.lg {
+		width: 40px;
+		height: 40px;
+		font-size: 14px;
+	}
+
+	.profile-trigger-name {
 		font-size: 13.5px;
-		font-weight: 500;
-		color: #374151;
+		font-weight: 600;
+		color: #1f2937;
 		white-space: nowrap;
 	}
 
-	.logout-form {
-		margin: 0;
-		display: inline-flex;
+	.profile-chevron {
+		color: #6b7280;
+		transition: transform 0.2s ease;
+	}
+
+	.profile-chevron.open {
+		transform: rotate(180deg);
+	}
+
+	.profile-dropdown {
+		position: absolute;
+		top: calc(100% + 10px);
+		right: 0;
+		width: 280px;
+		background: #ffffff;
+		border: 1px solid #e5e7eb;
+		border-radius: 14px;
+		box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+		overflow: hidden;
+		z-index: 1200;
+	}
+
+	.profile-dropdown-header {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 14px 16px;
+		background: #fff7ed;
+		border-bottom: 1px solid #fed7aa;
+	}
+
+	.profile-header-text {
+		min-width: 0;
+	}
+
+	.profile-full-name {
+		font-size: 14px;
+		font-weight: 700;
+		color: #111827;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.profile-email {
+		font-size: 12px;
+		color: #6b7280;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.profile-meta {
+		padding: 12px 16px;
+		border-bottom: 1px solid #f3f4f6;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	.profile-meta-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		font-size: 12.5px;
+	}
+
+	.profile-meta-label {
+		color: #6b7280;
+	}
+
+	.profile-meta-value {
+		color: #111827;
+		font-weight: 500;
+		text-align: right;
+	}
+
+	.profile-dropdown-actions {
+		padding: 8px;
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+
+	.profile-menu-link,
+	.profile-menu-logout {
+		display: block;
+		width: 100%;
+		text-align: left;
+		padding: 9px 12px;
+		border-radius: 8px;
+		font-size: 13.5px;
+		font-weight: 500;
+		text-decoration: none;
+		background: transparent;
+		border: none;
+		cursor: pointer;
+		transition: background 0.15s ease, color 0.15s ease;
+	}
+
+	.profile-menu-link {
+		color: #374151;
+	}
+
+	.profile-menu-link:hover {
+		background: #f3f4f6;
+		color: #111827;
+	}
+
+	.profile-menu-logout {
+		color: #b91c1c;
+	}
+
+	.profile-menu-logout:hover {
+		background: #fef2f2;
+	}
+
+	.profile-menu-logout:disabled {
+		opacity: 0.6;
+		cursor: not-allowed;
 	}
 
 	.auth-link-btn {
@@ -280,12 +588,38 @@
 		color: #f97316;
 	}
 
-	.mobile-user-row {
+	.mobile-profile-card {
+		margin-top: 8px;
+		padding: 12px;
+		border: 1px solid #e5e7eb;
+		border-radius: 12px;
+		background: #f9fafb;
+	}
+
+	.mobile-profile-header {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		padding: 12px 0;
-		border-bottom: 1px solid #f5f5f5;
+		gap: 10px;
+		margin-bottom: 10px;
+	}
+
+	.mobile-profile-actions {
+		display: flex;
+		gap: 8px;
+	}
+
+	.mobile-profile-btn,
+	.mobile-logout-btn {
+		flex: 1;
+		text-align: center;
+		padding: 8px 10px;
+		font-size: 13.5px;
+		border-radius: 8px;
+	}
+
+	.mobile-logout-btn {
+		border: 1px solid #fecaca;
+		background: #fef2f2;
 	}
 
 	.enquire-btn {

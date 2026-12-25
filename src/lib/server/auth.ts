@@ -25,7 +25,12 @@ export function setSessionCookie(cookies: Cookies, token: string): void {
 }
 
 export function clearSessionCookie(cookies: Cookies): void {
-	cookies.delete(SESSION_COOKIE, { path: '/' });
+	cookies.delete(SESSION_COOKIE, {
+		path: '/',
+		httpOnly: true,
+		sameSite: 'lax',
+		secure: !dev
+	});
 }
 
 export function safeRedirectPath(raw: string | null | undefined): string {

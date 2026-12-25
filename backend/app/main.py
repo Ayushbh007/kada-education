@@ -16,6 +16,7 @@ from .models import LoginLog, PasswordResetToken, User, utcnow
 from .schemas import (
     AuthResponse,
     ForgotPasswordRequest,
+    LoginLogResponse,
     LoginRequest,
     MessageResponse,
     RegisterRequest,
@@ -188,6 +189,20 @@ def login(
 @app.get("/auth/me", response_model=UserResponse)
 def me(current_user: User = Depends(get_current_user)) -> UserResponse:
     return UserResponse.model_validate(current_user)
+
+
+@app.get("/auth/me/logins", response_model=list[LoginLogResponse])
+def my_logins(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> list[LoginLogResponse]:
+    rows = db.scalars(
+        select(LoginLog)
+        .where(LoginLog.user_id == current_user.id)
+        .order_by(LoginLog.logged_in_at.desc())
+        .limit(10)
+    ).all()
+    return [LoginLogResponse.model_validate(row) for row in rows]
 
 
 @app.post("/auth/forgot-password", response_model=MessageResponse)
