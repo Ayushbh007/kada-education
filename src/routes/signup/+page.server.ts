@@ -7,6 +7,12 @@ import {
 	safeRedirectPath,
 	setSessionCookie
 } from '$lib/server/auth';
+import {
+	validateEmail,
+	validateFullName,
+	validatePassword,
+	validatePhone
+} from '$lib/validation';
 
 export const load: PageServerLoad = async ({ locals, url }) => {
 	const redirectTo = safeRedirectPath(url.searchParams.get('redirectTo'));
@@ -27,15 +33,29 @@ export const actions: Actions = {
 		const redirectTo = safeRedirectPath(String(formData.get('redirectTo') ?? ''));
 
 		const values = { full_name, email, phone };
+		const fieldErrors: Record<string, string> = {};
 
-		if (!full_name || !email || !phone || !password || !confirm_password) {
-			return fail(400, { error: 'Please fill in all required fields.', ...values });
+		const nameError = validateFullName(full_name);
+		if (nameError) fieldErrors.full_name = nameError;
+
+		const emailError = validateEmail(email);
+		if (emailError) fieldErrors.email = emailError;
+
+		const phoneError = validatePhone(phone);
+		if (phoneError) fieldErrors.phone = phoneError;
+
+		const passwordError = validatePassword(password);
+		if (passwordError) fieldErrors.password = passwordError;
+
+		if (!confirm_password) {
+			fieldErrors.confirm_password = 'Please confirm your password.';
+		} else if (password !== confirm_password) {
+			fieldErrors.confirm_password = 'Passwords do not match.';
 		}
-		if (password.length < 8) {
-			return fail(400, { error: 'Password must be at least 8 characters long.', ...values });
-		}
-		if (password !== confirm_password) {
-			return fail(400, { error: 'Passwords do not match.', ...values });
+
+		const firstError = Object.values(fieldErrors)[0];
+		if (firstError) {
+			return fail(400, { error: firstError, fieldErrors, ...values });
 		}
 
 		let res: Response;
@@ -51,6 +71,7 @@ export const actions: Actions = {
 		} catch {
 			return fail(503, {
 				error: 'Unable to reach the authentication server. Please try again shortly.',
+				fieldErrors: {} as Record<string, string>,
 				...values
 			});
 		}
@@ -64,7 +85,11 @@ export const actions: Actions = {
 
 		if (!res.ok) {
 			return fail(res.status, {
-				error: extractApiError(payload, 'Could not create your account. Please check your details.'),
+				error: extractApiError(
+					payload,
+					'Could not create your account. Please check your details.'
+				),
+				fieldErrors: {} as Record<string, string>,
 				...values
 			});
 		}
@@ -73,6 +98,7 @@ export const actions: Actions = {
 		if (!token) {
 			return fail(502, {
 				error: 'Registration response was incomplete. Please try logging in.',
+				fieldErrors: {} as Record<string, string>,
 				...values
 			});
 		}

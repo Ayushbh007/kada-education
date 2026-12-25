@@ -1,6 +1,7 @@
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { extractApiError, getAuthApiUrl } from '$lib/server/auth';
+import { validatePassword } from '$lib/validation';
 
 export const load: PageServerLoad = async ({ url }) => {
 	const token = url.searchParams.get('token') ?? '';
@@ -17,8 +18,9 @@ export const actions: Actions = {
 		if (!token) {
 			return fail(400, { error: 'Reset token is missing. Please request a new reset link.' });
 		}
-		if (new_password.length < 8) {
-			return fail(400, { error: 'New password must be at least 8 characters long.' });
+		const passwordError = validatePassword(new_password);
+		if (passwordError) {
+			return fail(400, { error: passwordError });
 		}
 		if (new_password !== confirm_password) {
 			return fail(400, { error: 'Passwords do not match.' });

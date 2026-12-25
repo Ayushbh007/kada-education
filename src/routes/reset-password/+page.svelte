@@ -1,12 +1,25 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { Navbar, Footer } from '$components';
+	import { getPasswordChecks, validatePassword } from '$lib/validation';
 
 	let { data, form } = $props();
 	let newPassword = $state('');
 	let confirmPassword = $state('');
 	let clientError = $state('');
 	let submitting = $state(false);
+
+	const passwordChecks = $derived(getPasswordChecks(newPassword));
+	const passwordsMatch = $derived(confirmPassword.length > 0 && newPassword === confirmPassword);
+
+	const checkItems = $derived([
+		{ label: 'At least 8 characters', ok: passwordChecks.minLength },
+		{ label: 'Uppercase letter (A–Z)', ok: passwordChecks.hasUpper },
+		{ label: 'Lowercase letter (a–z)', ok: passwordChecks.hasLower },
+		{ label: 'Number (0–9)', ok: passwordChecks.hasNumber },
+		{ label: 'Special character (@, #, $, !)', ok: passwordChecks.hasSpecial },
+		{ label: 'No spaces', ok: passwordChecks.noSpaces }
+	]);
 </script>
 
 <svelte:head>
@@ -60,10 +73,12 @@
 
 			<form
 				method="POST"
+				novalidate
 				use:enhance={({ cancel }) => {
 					clientError = '';
-					if (newPassword.length < 8) {
-						clientError = 'New password must be at least 8 characters long.';
+					const pwErr = validatePassword(newPassword);
+					if (pwErr) {
+						clientError = pwErr;
 						cancel();
 						return;
 					}
@@ -94,9 +109,17 @@
 						minlength="8"
 						autocomplete="new-password"
 						bind:value={newPassword}
-						placeholder="At least 8 characters"
+						placeholder="Create a strong password"
 						class="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm text-gray-900 outline-none transition focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20"
 					/>
+					<ul class="mt-2 grid grid-cols-1 gap-1 rounded-lg border border-gray-100 bg-gray-50 p-2.5 text-xs sm:grid-cols-2">
+						{#each checkItems as item}
+							<li class="flex items-center gap-1.5 {item.ok ? 'text-green-700' : 'text-gray-500'}">
+								<span class="inline-block w-3 text-center font-bold">{item.ok ? '✓' : '•'}</span>
+								<span>{item.label}</span>
+							</li>
+						{/each}
+					</ul>
 				</div>
 
 				<div>
@@ -114,6 +137,11 @@
 						placeholder="Re-enter your new password"
 						class="w-full rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm text-gray-900 outline-none transition focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20"
 					/>
+					{#if confirmPassword && !passwordsMatch}
+						<p class="mt-1 text-xs text-red-600">Passwords do not match.</p>
+					{:else if passwordsMatch}
+						<p class="mt-1 text-xs text-green-700">✓ Passwords match</p>
+					{/if}
 				</div>
 
 				<button
