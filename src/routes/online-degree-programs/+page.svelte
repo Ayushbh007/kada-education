@@ -227,6 +227,104 @@
 				'Affordables fees',
 				'Infosys certification free of cost'
 			]
+		},
+		{
+			id: 'nmims',
+			href: '/online-mba/nmims',
+			name: 'NMIMS University',
+			logoUrl: '/Images/NMIMS/nmims01.png',
+			rating: 4.8,
+			reviews: 410,
+			duration: '2 Years',
+			fee: 'INR 2,10,000',
+			specializations: [
+				'Finance',
+				'Marketing',
+				'Human Resource',
+				'Business Management',
+				'Operations & Data Science'
+			],
+			features: [
+				'UGC-DEB Approved Category-1 Autonomy',
+				'Deemed-to-be University (Est. 1981)',
+				'24x7 LMS with Live & Recorded Sessions',
+				'Top Corporate & Recruiter Recognition',
+				'Career Services & Placement Support'
+			]
+		},
+		{
+			id: 'ignou',
+			href: '/online-mba/ignou',
+			name: 'IGNOU',
+			logoUrl: '/Images/IGNOU/ignou_hero.png',
+			rating: 4.7,
+			reviews: 620,
+			duration: '2 Years',
+			fee: 'INR 66,000',
+			specializations: [
+				'Human Resource Management',
+				'Financial Management',
+				'Operations Management',
+				'Marketing Management',
+				'Services Management'
+			],
+			features: [
+				'NAAC A++ Accredited Central University',
+				'UGC-DEB & Government Recognized',
+				"World's Largest Open University (Est. 1985)",
+				'Highly Subsidized & Affordable Fees',
+				'58 Regional Centres & 2,382 Learner Support Centres'
+			]
+		},
+		{
+			id: 'graphic-era',
+			href: '/online-mba/graphic-era-university',
+			name: 'Graphic Era University',
+			logoUrl: '/Images/GraphicEra/slider1.png',
+			rating: 4.8,
+			reviews: 365,
+			duration: '2 Years',
+			fee: 'INR 70,000',
+			specializations: [
+				'Marketing Management',
+				'Financial Management',
+				'Human Resource Management',
+				'Information Technology',
+				'International Business',
+				'Operations Management'
+			],
+			features: [
+				'NAAC A+ Accredited & NIRF Rank 48',
+				'UGC-DEB Entitled Online University',
+				'Harvard Business Publishing Case Studies',
+				'Dual Specialization Opportunity',
+				'100% Placement Assistance Support'
+			]
+		},
+		{
+			id: 'gla',
+			href: '/online-mba/gla-university',
+			name: 'GLA University',
+			logoUrl: '/Images/GLA/banner1.webp',
+			rating: 4.8,
+			reviews: 390,
+			duration: '2 Years',
+			fee: 'INR 1,03,000',
+			specializations: [
+				'Marketing Management',
+				'Financial Management',
+				'Human Resource Management',
+				'Information Technology',
+				'Banking & Financial Services',
+				'Operations Management'
+			],
+			features: [
+				'NAAC A+ Accredited (3.46 CGPA)',
+				'UGC 12B Status & WES Recognized',
+				'IACBE (USA) Accredited Management Curriculum',
+				'Live Weekend Masterclasses by CXOs',
+				'100% Placement Assistance Support'
+			]
 		}
 	];
 </script>
