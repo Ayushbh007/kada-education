@@ -953,7 +953,7 @@
 								</p>
 								<div class="mt-3 flex items-center gap-3">
 									<a
-										href="https://maps.google.com/?q=226+Canal+Road+Kishanpur+Dehra+Dun+248142"
+										href="https://www.google.com/maps?gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIPCAEQLhgNGK8BGMcBGIAEMg0IAhAAGIYDGIAEGIoFMg0IAxAAGIYDGIAEGIoFMg0IBBAAGIYDGIAEGIoFMgoIBRAAGKIEGIkFMgcIBhAAGO8FMgcIBxAAGO8FMgcICBAAGO8F0gEINjIxNGowajeoAgCwAgA&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KXG2V3Pud3Q5MTQKWMmr7kxb&daddr=Anand+Arcade,+226,+Canal+Rd,+near+Rajpur+Road,+Kishanpur,+Dehradun,+Uttarakhand+248009"
 										target="_blank"
 										rel="noopener noreferrer"
 										class="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 hover:text-orange-700"
@@ -993,7 +993,7 @@
 					</p>
 				</div>
 				<a
-					href="https://maps.google.com/?q=226+Canal+Road+Kishanpur+Dehra+Dun+248142"
+					href="https://www.google.com/maps?gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIPCAEQLhgNGK8BGMcBGIAEMg0IAhAAGIYDGIAEGIoFMg0IAxAAGIYDGIAEGIoFMg0IBBAAGIYDGIAEGIoFMgoIBRAAGKIEGIkFMgcIBhAAGO8FMgcIBxAAGO8FMgcICBAAGO8F0gEINjIxNGowajeoAgCwAgA&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KXG2V3Pud3Q5MTQKWMmr7kxb&daddr=Anand+Arcade,+226,+Canal+Rd,+near+Rajpur+Road,+Kishanpur,+Dehradun,+Uttarakhand+248009"
 					target="_blank"
 					rel="noopener noreferrer"
 					class="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-xs font-bold text-gray-700 shadow-xs transition-all hover:border-orange-500 hover:text-orange-600 sm:text-sm"
@@ -1016,7 +1016,7 @@
 			>
 				<iframe
 					title="Kada Education Office Location"
-					src="https://maps.google.com/maps?q=226+Canal+Road+Kishanpur+Dehra+Dun+248142&t=&z=15&ie=UTF8&iwloc=&output=embed"
+					src="https://maps.google.com/maps?q=Anand+Arcade,+226,+Canal+Rd,+near+Rajpur+Road,+Kishanpur,+Dehradun,+Uttarakhand+248009&t=&z=16&ie=UTF8&iwloc=&output=embed"
 					class="h-80 w-full border-0 sm:h-96"
 					loading="lazy"
 					allowfullscreen
