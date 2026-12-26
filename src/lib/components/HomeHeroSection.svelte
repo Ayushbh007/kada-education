@@ -17,8 +17,7 @@
 
 			<!-- Headline -->
 			<h1 class="hero-headline">
-				Confusion Hatao,<br />
-				<span class="headline-orange">Kada Education Pe Aao!</span>
+				Find the Right <span class="headline-orange">Online MBA in India</span>
 			</h1>
 
 			<!-- Description -->
@@ -61,7 +60,7 @@
 
 			<!-- CTA Buttons -->
 			<div class="hero-ctas">
-				<a href="/Program" class="btn-primary">
+				<a href="/online-degree-programs" class="btn-primary">
 					Explore Programs
 					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
 						<path d="M5 12h14M12 5l7 7-7 7"/>

@@ -245,7 +245,7 @@
 					</button>
 
 					<a
-						href="/Program"
+						href="/online-degree-programs"
 						class="inline-flex w-full sm:w-auto items-center justify-center rounded-xl border border-orange-200 bg-orange-50/60 px-6 py-3.5 text-sm font-bold text-orange-700 transition-all duration-200 hover:bg-orange-100/80 focus:outline-none focus:ring-4 focus:ring-orange-200"
 					>
 						Explore All Programs

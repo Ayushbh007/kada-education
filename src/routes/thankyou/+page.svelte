@@ -6,3 +6,7 @@
 		goto('/thank-you', { replaceState: true });
 	});
 </script>
+
+<svelte:head>
+	<title>Redirecting... | Kada Education</title>
+</svelte:head>

@@ -35,7 +35,7 @@ export function clearSessionCookie(cookies: Cookies): void {
 
 export function safeRedirectPath(raw: string | null | undefined): string {
 	if (!raw || !raw.startsWith('/') || raw.startsWith('//')) {
-		return '/Compare';
+		return '/compare-online-mba-universities';
 	}
 	return raw;
 }

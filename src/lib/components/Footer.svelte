@@ -285,7 +285,7 @@
 				<ul class="space-y-2 text-xs sm:text-sm">
 					<li>
 						<a
-							href="/Landingpage/IGNOU"
+							href="/online-mba/ignou"
 							class="group flex items-center justify-between py-0.5 text-gray-300 transition-colors hover:text-white"
 						>
 							<span class="transition-colors group-hover:text-orange-400">IGNOU</span>
@@ -306,7 +306,7 @@
 					</li>
 					<li>
 						<a
-							href="/Landingpage/Uttranchal"
+							href="/online-mba/uttaranchal-university"
 							class="group flex items-center justify-between py-0.5 text-gray-300 transition-colors hover:text-white"
 						>
 							<span class="transition-colors group-hover:text-orange-400"
@@ -329,7 +329,7 @@
 					</li>
 					<li>
 						<a
-							href="/Landingpage/Shoolini"
+							href="/online-mba/shoolini-university"
 							class="group flex items-center justify-between py-0.5 text-gray-300 transition-colors hover:text-white"
 						>
 							<span class="transition-colors group-hover:text-orange-400">Shoolini University</span>
@@ -350,7 +350,7 @@
 					</li>
 					<li>
 						<a
-							href="/Landingpage/Manipal"
+							href="/online-mba/manipal-university"
 							class="group flex items-center justify-between py-0.5 text-gray-300 transition-colors hover:text-white"
 						>
 							<span class="transition-colors group-hover:text-orange-400">Manipal University</span>
@@ -382,13 +382,13 @@
 				>
 					<nav class="flex flex-wrap justify-center gap-1 text-xs sm:gap-3">
 						<a
-							href="/Compare"
+							href="/compare-online-mba-universities"
 							class="rounded-full bg-orange-500 px-3 py-1 font-semibold text-white transition-all hover:bg-orange-600"
 						>
 							Compare
 						</a>
 						<a
-							href="/Program"
+							href="/online-degree-programs"
 							class="rounded-full px-2.5 py-1 text-gray-400 transition-colors hover:text-white"
 						>
 							Program
@@ -400,19 +400,19 @@
 							Reviews
 						</a>
 						<a
-							href="/Faqs"
+							href="/online-mba-faqs"
 							class="rounded-full px-2.5 py-1 text-gray-400 transition-colors hover:text-white"
 						>
 							FAQs
 						</a>
 						<a
-							href="/Ourwhy"
+							href="/about-us"
 							class="rounded-full px-2.5 py-1 text-gray-400 transition-colors hover:text-white"
 						>
 							Our Why
 						</a>
 						<a
-							href="/Contact"
+							href="/contact-us"
 							class="rounded-full px-2.5 py-1 text-gray-400 transition-colors hover:text-white"
 						>
 							Contact Us

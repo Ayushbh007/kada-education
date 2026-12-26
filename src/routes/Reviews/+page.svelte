@@ -73,6 +73,10 @@
     }
 </script>
 
+<svelte:head>
+    <title>Student Reviews & Success Stories | Kada Education</title>
+</svelte:head>
+
 <main class="min-h-screen flex flex-col">
     <!-- Navbar -->
     <div class="w-full">

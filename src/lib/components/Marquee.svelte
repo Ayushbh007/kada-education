@@ -9,91 +9,91 @@
 			src: '/Images/logos/manipallogo.jpg',
 			name: 'Manipal University',
 			tag: 'NAAC A+ Accredited',
-			href: '/Landingpage/Manipal'
+			href: '/online-mba/manipal-university'
 		},
 		{
 			src: '/Images/logos/shoolini logo.png',
 			name: 'Shoolini University',
 			tag: "India's No. 1 Private",
-			href: '/Landingpage/Shoolini'
+			href: '/online-mba/shoolini-university'
 		},
 		{
 			src: '/Images/logos/amitylogo.jpg',
 			name: 'Amity University',
 			tag: 'QS #1 Online Ranked',
-			href: '/Landingpage/Amity'
+			href: '/online-mba/amity-university'
 		},
 		{
 			src: '/Images/IGNOU/ignou_logo.png',
 			name: 'IGNOU',
 			tag: 'Central University A++',
-			href: '/Landingpage/IGNOU'
+			href: '/online-mba/ignou'
 		},
 		{
 			src: '/Images/logos/graphic-era-logo.png',
 			name: 'Graphic Era University',
 			tag: 'NAAC A+ • NIRF #48',
-			href: '/Landingpage/GraphicEra'
+			href: '/online-mba/graphic-era-university'
 		},
 		{
 			src: '/Images/logos/gla-logo.png',
 			name: 'GLA University',
 			tag: 'NAAC A+ • ₹60 LPA Peak',
-			href: '/Landingpage/GLA'
+			href: '/online-mba/gla-university'
 		},
 		{
 			src: '/Images/logos/uttranchal-logo.png',
 			name: 'Uttaranchal University',
 			tag: 'NAAC A+ Grade',
-			href: '/Landingpage/Uttranchal'
+			href: '/online-mba/uttaranchal-university'
 		},
 		{
 			src: '/Images/logos/lpu-logo.png',
 			name: 'LPU Online',
 			tag: 'NAAC A++ Grade',
-			href: '/Landingpage/LPU'
+			href: '/online-mba/lpu'
 		},
 		{
 			src: '/Images/logos/DYpatil.png',
 			name: 'DY Patil University',
 			tag: 'NAAC A++ Accredited',
-			href: '/Landingpage/DY'
+			href: '/online-mba/dy-patil-university'
 		},
 		{
 			src: '/Images/logos/nmims.png',
 			name: 'NMIMS University',
 			tag: 'Category-1 Autonomy',
-			href: '/Landingpage/NMIMS'
+			href: '/online-mba/nmims'
 		},
 		{
 			src: '/Images/logos/jainlogo.png',
 			name: 'Jain University',
 			tag: 'NAAC A++ Accredited',
-			href: '/Compare'
+			href: '/compare-online-mba-universities'
 		},
 		{
 			src: '/Images/logos/chandigarhlogo.png',
 			name: 'Chandigarh University',
 			tag: 'NAAC A+ Accredited',
-			href: '/Compare'
+			href: '/compare-online-mba-universities'
 		},
 		{
 			src: '/Images/logos/galgotiaslogo.jpeg',
 			name: 'Galgotias University',
 			tag: 'NAAC A+ Accredited',
-			href: '/Compare'
+			href: '/compare-online-mba-universities'
 		},
 		{
 			src: '/Images/logos/andhralogo.png',
 			name: 'Andhra University',
 			tag: 'NAAC A Grade',
-			href: '/Compare'
+			href: '/compare-online-mba-universities'
 		},
 		{
 			src: '/Images/logos/noidalogo.png',
 			name: 'Noida International',
 			tag: 'UGC Recognized',
-			href: '/Compare'
+			href: '/compare-online-mba-universities'
 		}
 	];
 

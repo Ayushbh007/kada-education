@@ -32,7 +32,7 @@ export const universityPrograms: ReadonlyArray<UniversityProgram> = [
 		badge: 'NAAC A+ Grade',
 		tag: '100% Online',
 		cta: 'Explore Manipal',
-		href: '/Landingpage/Manipal'
+		href: '/online-mba/manipal-university'
 	},
 	{
 		id: 'shoolini-india',
@@ -52,7 +52,7 @@ export const universityPrograms: ReadonlyArray<UniversityProgram> = [
 		badge: 'India No. 1 Private',
 		tag: 'Pay-After-Placement',
 		cta: 'Explore Shoolini',
-		href: '/Landingpage/Shoolini'
+		href: '/online-mba/shoolini-university'
 	},
 	{
 		id: 'amity-university',
@@ -72,7 +72,7 @@ export const universityPrograms: ReadonlyArray<UniversityProgram> = [
 		badge: 'QS Top Ranked',
 		tag: 'Global Degree',
 		cta: 'Explore Amity',
-		href: '/Landingpage/Amity'
+		href: '/online-mba/amity-university'
 	},
 	{
 		id: 'DY-Patil-university',
@@ -88,7 +88,7 @@ export const universityPrograms: ReadonlyArray<UniversityProgram> = [
 		badge: 'NAAC A++ Grade',
 		tag: 'Industry Focused',
 		cta: 'Explore DY Patil',
-		href: '/Landingpage/DY'
+		href: '/online-mba/dy-patil-university'
 	},
 	{
 		id: 'LPU-university',
@@ -104,7 +104,7 @@ export const universityPrograms: ReadonlyArray<UniversityProgram> = [
 		badge: 'NAAC A++ Grade',
 		tag: 'Top Placements',
 		cta: 'Explore LPU',
-		href: '/Landingpage/LPU'
+		href: '/online-mba/lpu'
 	},
 	{
 		id: 'Uttranchal-university',
@@ -120,7 +120,7 @@ export const universityPrograms: ReadonlyArray<UniversityProgram> = [
 		badge: 'NAAC A+ Grade',
 		tag: 'Affordable Fees',
 		cta: 'Explore Uttaranchal',
-		href: '/Landingpage/Uttranchal'
+		href: '/online-mba/uttaranchal-university'
 	},
 	{
 		id: 'NMIMS-university',
@@ -140,7 +140,7 @@ export const universityPrograms: ReadonlyArray<UniversityProgram> = [
 		badge: 'Category-1 Autonomy',
 		tag: 'Top B-School',
 		cta: 'Explore NMIMS',
-		href: '/Landingpage/NMIMS'
+		href: '/online-mba/nmims'
 	},
 	{
 		id: 'IGNOU-university',
@@ -160,7 +160,7 @@ export const universityPrograms: ReadonlyArray<UniversityProgram> = [
 		badge: 'NAAC A++ Central',
 		tag: 'Govt Recognized',
 		cta: 'Explore IGNOU',
-		href: '/Landingpage/IGNOU'
+		href: '/online-mba/ignou'
 	},
 	{
 		id: 'graphic-era-university',
@@ -180,7 +180,7 @@ export const universityPrograms: ReadonlyArray<UniversityProgram> = [
 		badge: 'NAAC A+ Grade',
 		tag: 'NIRF Rank 48',
 		cta: 'Explore Graphic Era',
-		href: '/Landingpage/GraphicEra'
+		href: '/online-mba/graphic-era-university'
 	},
 	{
 		id: 'gla-university',
@@ -200,6 +200,6 @@ export const universityPrograms: ReadonlyArray<UniversityProgram> = [
 		badge: 'NAAC A+ Grade',
 		tag: '₹60 LPA Microsoft',
 		cta: 'Explore GLA Online',
-		href: '/Landingpage/GLA'
+		href: '/online-mba/gla-university'
 	}
 ];

@@ -125,13 +125,13 @@
 			<h2 class="mb-4 text-lg font-bold text-gray-900">Quick Actions</h2>
 			<div class="flex flex-wrap gap-3">
 				<a
-					href="/Compare"
+					href="/compare-online-mba-universities"
 					class="rounded-lg bg-orange-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-600"
 				>
 					Compare Universities
 				</a>
 				<a
-					href="/Compare/courses"
+					href="/online-mba-specializations"
 					class="rounded-lg border border-orange-200 bg-orange-50 px-4 py-2.5 text-sm font-semibold text-orange-700 transition hover:bg-orange-100"
 				>
 					Compare Specializations

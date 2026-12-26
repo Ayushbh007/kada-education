@@ -83,12 +83,12 @@
 
 	const navLinks = [
 		{ label: 'Home', href: '/' },
-		{ label: 'About Us', href: '/Ourwhy' },
-		{ label: 'Programs', href: '/Program' },
-		{ label: 'Compare Universities', href: '/Compare' },
-		{ label: 'Compare Specialization', href: '/Compare/courses' },
-		{ label: 'FAQ', href: '/Faqs' },
-		{ label: 'Contact Us', href: '/Contact' }
+		{ label: 'About Us', href: '/about-us' },
+		{ label: 'Programs', href: '/online-degree-programs' },
+		{ label: 'Compare Universities', href: '/compare-online-mba-universities' },
+		{ label: 'Compare Specialization', href: '/online-mba-specializations' },
+		{ label: 'FAQ', href: '/online-mba-faqs' },
+		{ label: 'Contact Us', href: '/contact-us' }
 	];
 </script>
 
@@ -173,7 +173,7 @@
 									View Full Profile
 								</a>
 								<a
-									href="/Compare"
+									href="/compare-online-mba-universities"
 									role="menuitem"
 									class="profile-menu-link"
 									on:click={() => (profileOpen = false)}

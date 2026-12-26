@@ -2,6 +2,10 @@
     import { Navbar, Footer } from '$components';
 </script>
 
+<svelte:head>
+    <title>Legal Information | Kada Education</title>
+</svelte:head>
+
 <main class="min-h-screen flex flex-col">
     <!-- Navbar -->
     <div class="w-full">
