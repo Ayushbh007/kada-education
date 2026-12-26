@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
 	import { fade } from 'svelte/transition';
+	import HeroEnquiryForm from './HeroEnquiryForm.svelte';
 
 	export let images: string[] = [
 		'/Images/Manipalimages/manipal01.png',
@@ -14,6 +15,7 @@
 	export let slideIntervalMs: number = 5000;
 	export let overlayOpacity: number = 40; // 0 to 100, default 40%
 	export let showOverlay: boolean = true;
+	export let showEnquiryForm: boolean = true;
 
 	let activeIndex = 0;
 	let intervalId: ReturnType<typeof setInterval> | undefined;
@@ -61,8 +63,8 @@
 
 <!-- Sleek compact hero section with cross-fade slider -->
 <section class="relative w-full overflow-hidden bg-black">
-	<!-- Container with well-balanced height (comfortably taller than compact mode, yet not oversized) -->
-	<div class="relative h-[58vh] max-h-[680px] min-h-[480px] md:h-[66vh] lg:h-[72vh]">
+	<!-- Container with balanced min-height so hero copy and enquiry form never clip -->
+	<div class="relative flex min-h-[540px] items-center lg:min-h-[600px]">
 		<!-- Stacked images; active slide cross-fades -->
 		<div class="absolute inset-0">
 			{#key activeIndex}
@@ -88,12 +90,27 @@
 			></div>
 		{/if}
 
-		<!-- Centered hero content with clearance for fixed navbar -->
-		<div
-			class="relative z-10 flex h-full items-center justify-center px-4 pt-20 pb-10 text-center text-white md:px-6 md:pt-24 md:pb-12"
-		>
-			<slot />
-		</div>
+		<!-- Hero content with clearance for fixed navbar -->
+		{#if showEnquiryForm}
+			<div
+				class="relative z-10 mx-auto w-full max-w-7xl px-4 pt-24 pb-12 sm:px-6 md:pt-28 md:pb-14 lg:px-10"
+			>
+				<div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+					<div class="flex flex-col items-center text-center text-white lg:col-span-7">
+						<slot />
+					</div>
+					<div class="flex justify-center lg:col-span-5 lg:justify-end">
+						<HeroEnquiryForm />
+					</div>
+				</div>
+			</div>
+		{:else}
+			<div
+				class="relative z-10 flex w-full items-center justify-center px-4 pt-20 pb-10 text-center text-white md:px-6 md:pt-24 md:pb-12"
+			>
+				<slot />
+			</div>
+		{/if}
 
 		<!-- Minimalist slide indicator pills -->
 		{#if images.length > 1}

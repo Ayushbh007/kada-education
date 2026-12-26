@@ -36,6 +36,7 @@
 	const universities = [
 		{
 			id: 'manipal-jaipur',
+			href: '/online-mba/manipal-university',
 			name: 'Manipal University',
 			logoUrl: '/Images/Manipalimages/manipal01.png',
 			rating: 4.8,
@@ -63,6 +64,7 @@
 		},
 		{
 			id: 'shoolini',
+			href: '/online-mba/shoolini-university',
 			name: 'Shoolini University',
 			logoUrl: '/Images/shoolini/shoolini01.png',
 			rating: 4.9,
@@ -100,6 +102,7 @@
 		},
 		{
 			id: 'amity',
+			href: '/online-mba/amity-university',
 			name: 'Amity University',
 			logoUrl: '/Images/amity/amity01.jpg',
 			rating: 4.7,
@@ -137,6 +140,7 @@
 		},
 		{
 			id: 'dy-patil',
+			href: '/online-mba/dy-patil-university',
 			name: 'DY Patil University',
 			logoUrl: '/Images/DY/dy1.jpg',
 			rating: 4.8,
@@ -166,6 +170,7 @@
 		},
 		{
 			id: 'lpu',
+			href: '/online-mba/lpu',
 			name: 'Lovely Professional University',
 			logoUrl: '/Images/LPU/lpu1.jpg',
 			rating: 4.6,
@@ -198,6 +203,7 @@
 		},
 		{
 			id: 'uttranchal',
+			href: '/online-mba/uttaranchal-university',
 			name: 'Uttranchal University',
 			logoUrl: '/Images/Uttranchal/uttranchal1.png',
 			rating: 4.7,
@@ -273,86 +279,92 @@
 				{#each universities as university}
 					{@const live = getFee(sheetFees, university.id, university.name)}
 					<div
-						class="flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-all duration-300 hover:shadow-md"
+						class="group flex h-full flex-col overflow-hidden rounded-xl bg-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
 						transition:fade={{ duration: 300 }}
 					>
-						<!-- University Header -->
-						<div class="border-b border-gray-100 px-6 py-4">
-							<div class="mb-4 flex items-center justify-between">
-								<h3 class="text-xl font-bold text-gray-900">{university.name}</h3>
-								<div class="flex items-center">
-									<span class="mr-1 text-yellow-400">★</span>
-									<span class="font-medium text-gray-700">{university.rating}</span>
-									<span class="ml-1 text-sm text-gray-400">({university.reviews})</span>
-								</div>
-							</div>
-							<div class="flex justify-between text-sm">
-								<div>
-									<span class="text-gray-500">Duration:</span>
-									<span class="ml-1 font-medium text-gray-700">{university.duration}</span>
-								</div>
-								<div>
-									<span class="text-gray-500">Fee:</span>
-									<span class="ml-1 font-medium text-gray-700"
-										>{live.total ? live.total : feeSummary(live, university.fee)}</span
-									>
-								</div>
-							</div>
-							{#if live.emi || live.monthly}
-								<div class="mt-2 flex flex-wrap gap-2 text-xs">
-									{#if live.monthly}
-										<span class="rounded-full bg-orange-50 px-2 py-0.5 font-medium text-orange-700"
-											>{live.monthly} / month</span
-										>
-									{/if}
-									{#if live.emi}
-										<span class="rounded-full bg-emerald-50 px-2 py-0.5 font-medium text-emerald-700"
-											>{live.emi}</span
-										>
-									{/if}
-								</div>
-							{/if}
-						</div>
-
-						<!-- Content Area -->
-						<div class="flex flex-grow flex-col">
-							<!-- Specializations -->
+						<a href={university.href} class="flex flex-grow flex-col focus:outline-none">
+							<!-- University Header -->
 							<div class="border-b border-gray-100 px-6 py-4">
-								<h4 class="mb-2 text-sm font-semibold text-gray-700">Specializations</h4>
-								<div class="flex flex-wrap gap-2">
-									{#each university.specializations as spec}
-										<span class="rounded-full bg-gray-100 px-2 py-1 text-xs text-gray-600">
-											{spec}
-										</span>
-									{/each}
+								<div class="mb-4 flex items-center justify-between">
+									<h3
+										class="text-xl font-bold text-gray-900 transition-colors group-hover:text-orange-600"
+									>
+										{university.name}
+									</h3>
+									<div class="flex items-center">
+										<span class="mr-1 text-yellow-400">★</span>
+										<span class="font-medium text-gray-700">{university.rating}</span>
+										<span class="ml-1 text-sm text-gray-400">({university.reviews})</span>
+									</div>
 								</div>
+								<div class="flex justify-between text-sm">
+									<div>
+										<span class="text-gray-500">Duration:</span>
+										<span class="ml-1 font-medium text-gray-700">{university.duration}</span>
+									</div>
+									<div>
+										<span class="text-gray-500">Fee:</span>
+										<span class="ml-1 font-medium text-gray-700"
+											>{live.total ? live.total : feeSummary(live, university.fee)}</span
+										>
+									</div>
+								</div>
+								{#if live.emi || live.monthly}
+									<div class="mt-2 flex flex-wrap gap-2 text-xs">
+										{#if live.monthly}
+											<span class="rounded-full bg-orange-50 px-2 py-0.5 font-medium text-orange-700"
+												>{live.monthly} / month</span
+											>
+										{/if}
+										{#if live.emi}
+											<span class="rounded-full bg-emerald-50 px-2 py-0.5 font-medium text-emerald-700"
+												>{live.emi}</span
+											>
+										{/if}
+									</div>
+								{/if}
 							</div>
 
-							<!-- Features -->
-							<div class="flex-grow px-6 py-4">
-								<h4 class="mb-2 text-sm font-semibold text-gray-700">Key Features</h4>
-								<ul class="space-y-2">
-									{#each university.features as feature}
-										<li class="flex items-center text-sm text-gray-600">
-											<svg
-												class="mr-2 h-4 w-4 text-green-500"
-												fill="none"
-												stroke="currentColor"
-												viewBox="0 0 24 24"
-											>
-												<path
-													stroke-linecap="round"
-													stroke-linejoin="round"
-													stroke-width="2"
-													d="M5 13l4 4L19 7"
-												/>
-											</svg>
-											{feature}
-										</li>
-									{/each}
-								</ul>
+							<!-- Content Area -->
+							<div class="flex flex-grow flex-col">
+								<!-- Specializations -->
+								<div class="border-b border-gray-100 px-6 py-4">
+									<h4 class="mb-2 text-sm font-semibold text-gray-700">Specializations</h4>
+									<div class="flex flex-wrap gap-2">
+										{#each university.specializations as spec}
+											<span class="rounded-full bg-gray-100 px-2 py-1 text-xs text-gray-600">
+												{spec}
+											</span>
+										{/each}
+									</div>
+								</div>
+
+								<!-- Features -->
+								<div class="flex-grow px-6 py-4">
+									<h4 class="mb-2 text-sm font-semibold text-gray-700">Key Features</h4>
+									<ul class="space-y-2">
+										{#each university.features as feature}
+											<li class="flex items-center text-sm text-gray-600">
+												<svg
+													class="mr-2 h-4 w-4 text-green-500"
+													fill="none"
+													stroke="currentColor"
+													viewBox="0 0 24 24"
+												>
+													<path
+														stroke-linecap="round"
+														stroke-linejoin="round"
+														stroke-width="2"
+														d="M5 13l4 4L19 7"
+													/>
+												</svg>
+												{feature}
+											</li>
+										{/each}
+									</ul>
+								</div>
 							</div>
-						</div>
+						</a>
 
 						<!-- Action Button -->
 						<div class="bg-gray-50 px-6 py-4">

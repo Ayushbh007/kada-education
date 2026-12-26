@@ -2,6 +2,7 @@
 import Navbar from './Navbar.svelte';
 import Formpopup from './modal/Formpopup.svelte';
 import HeroSection from './HeroSection.svelte';
+import HeroEnquiryForm from './HeroEnquiryForm.svelte';
 import HomeHeroSection from './HomeHeroSection.svelte';
 import Footer from './Footer.svelte';
 import Marquee from './Marquee.svelte';
@@ -16,6 +17,7 @@ export {
 	Navbar,
 	Formpopup,
 	HeroSection,
+	HeroEnquiryForm,
 	HomeHeroSection,
 	Footer,
 	Marquee,
