@@ -1016,7 +1016,7 @@
 			>
 				<iframe
 					title="Kada Education Office Location"
-					src="https://maps.google.com/maps?q=Anand+Arcade,+226,+Canal+Rd,+near+Rajpur+Road,+Kishanpur,+Dehradun,+Uttarakhand+248009&t=&z=16&ie=UTF8&iwloc=&output=embed"
+					src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3442.5!2d78.0844817!3d30.372706!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397477ee7357b671%3A0x5b4ceeabc9580a34!2sAnand+Arcade%2C+226%2C+Canal+Rd%2C+near+Rajpur+Road%2C+Kishanpur%2C+Dehradun%2C+Uttarakhand+248009!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
 					class="h-80 w-full border-0 sm:h-96"
 					loading="lazy"
 					allowfullscreen
