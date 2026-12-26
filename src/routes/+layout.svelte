@@ -16,6 +16,13 @@
 			clearTimeout(autoOpenTimer);
 			autoOpenTimer = undefined;
 		}
+		try {
+			if (typeof window !== 'undefined' && window.sessionStorage) {
+				sessionStorage.setItem('formpopup_session_shown', 'true');
+			}
+		} catch (e) {
+			// ignore storage errors
+		}
 		showForm = true;
 	}
 
@@ -33,34 +40,49 @@
 
 	// Listen for popup form open event
 	import { onMount } from 'svelte';
+	const skipAutoPopupPaths = [
+		'/login',
+		'/signup',
+		'/forgot-password',
+		'/reset-password',
+		'/thank-you',
+		'/thankyou'
+	];
+
 	onMount(() => {
 		window.addEventListener('openFormPopup', openForm);
 
-		// Auto-dispatch the open event for first-time visitors only.
-		// We do this here because `Formpopup` is mounted conditionally in this
-		// layout; its own onMount won't run unless it's mounted. Dispatching the
-		// event causes `showForm` to become true and the component to mount,
-		// where it performs its own localStorage check and animation.
+		// Auto-dispatch the open event once per browser session.
+		// Using sessionStorage (instead of permanent localStorage) prevents
+		// returning visitors from having the popup blocked forever.
 		try {
 			let alreadyShown = false;
-			if (typeof window !== 'undefined' && window.localStorage) {
-				alreadyShown = !!localStorage.getItem('formpopup_auto_shown');
+			if (typeof window !== 'undefined' && window.sessionStorage) {
+				alreadyShown = !!sessionStorage.getItem('formpopup_session_shown');
 			}
-			if (!alreadyShown) {
-				// Auto-open the popup 35 seconds after landing, unless already opened or submitted
+			const currentPath =
+				typeof window !== 'undefined' ? window.location.pathname.toLowerCase() : '';
+			const shouldSkip = skipAutoPopupPaths.some((p) => currentPath.startsWith(p));
+
+			if (!alreadyShown && !shouldSkip) {
+				// Auto-open the popup 15 seconds after landing, unless already opened or submitted
 				autoOpenTimer = setTimeout(() => {
 					autoOpenTimer = undefined;
 					try {
-						if (window.localStorage && localStorage.getItem('formpopup_auto_shown')) {
+						if (window.sessionStorage && sessionStorage.getItem('formpopup_session_shown')) {
 							return;
 						}
 					} catch (e) {
 						// ignore storage errors
 					}
+					const pathNow = window.location.pathname.toLowerCase();
+					if (skipAutoPopupPaths.some((p) => pathNow.startsWith(p))) {
+						return;
+					}
 					if (!showForm) {
 						window.dispatchEvent(new Event('openFormPopup'));
 					}
-				}, 35000);
+				}, 15000);
 			}
 		} catch (e) {
 			// ignore storage or other errors
